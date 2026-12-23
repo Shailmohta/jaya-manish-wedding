@@ -125,14 +125,15 @@
   .fam-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .name {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 52px; font-weight: 600; color: var(--rose); line-height: 1; margin-top: 10px;
+    font-size: 52px; font-weight: 600; color: var(--rose); line-height: 1.25; margin-top: 12px;
   }
   .amp {
     font-family: "Cormorant Garamond", Georgia, serif;
     font-style: italic; font-size: 28px; color: var(--gold); margin: 4px 0;
   }
   .of { font-size: 10px; font-style: italic; color: var(--muted); }
-  .par { font-size: 12px; color: var(--ink); margin-top: 2px; line-height: 1.5; }
+  .par { font-size: 12.5px; color: var(--ink); margin-top: 6px; line-height: 1.6; }
+  .name + .par { margin-top: 10px; }
   .divider { width: 60px; height: 1px; background: var(--gold); margin: 18px auto; }
   .invite-line { font-size: 13px; line-height: 1.7; font-style: italic; color: var(--ink); }
   .venue-line { margin-top: 14px; font-size: 13px; color: var(--rose); }
@@ -222,7 +223,7 @@
   }
   .ev-hi { font-size: 13px; color: var(--muted); margin-top: 4px; }
   .ev-date {
-    margin-top: 12px; font-size: 10px; letter-spacing: 2.5px;
+    margin-top: 12px; font-size: 13px; letter-spacing: 1.5px;
     text-transform: uppercase; color: var(--gold); font-weight: 500;
   }
   .ev-venue {
@@ -242,6 +243,47 @@
   .closing .line { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 20px; color: var(--rose); }
   .closing .sign { font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; color: var(--rose); font-weight: 600; margin-top: 6px; }
   .closing .tag { margin-top: 8px; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+
+  /* Location section */
+  .loc-card {
+    background: var(--paper); border-radius: 22px; padding: 26px 20px 24px;
+    text-align: center; border: 1px solid rgba(201, 162, 74, 0.3);
+    box-shadow: 0 10px 26px rgba(110, 26, 55, 0.1);
+  }
+  .loc-card .label { margin-bottom: 22px; }
+  .loc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; text-align: left; }
+  .qr-link {
+    flex: 0 0 auto; display: block; padding: 6px; border-radius: 12px; background: #fff;
+    box-shadow: 0 6px 16px rgba(110, 26, 55, 0.12); transition: transform 0.2s ease;
+  }
+  .qr-link:active { transform: scale(0.97); }
+  .qr { width: 128px; height: 128px; display: block; }
+  .loc-text { display: flex; gap: 10px; align-items: flex-start; flex: 1 1 160px; min-width: 0; }
+  .pin { flex: 0 0 22px; width: 22px; height: 22px; fill: var(--rose); margin-top: 3px; }
+  .loc-text h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(20px, 6.2vw, 27px); overflow-wrap: anywhere; font-weight: 600; color: var(--rose); line-height: 1.15; }
+  .loc-text p { font-size: clamp(13px, 3.8vw, 15px); color: var(--ink); margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+  .loc-btn { margin-top: 26px; }
+
+  /* Floating music button */
+  .music-btn {
+    position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 97; display: none; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border: none; border-radius: 50%;
+    background: var(--rose); color: #fff;
+    box-shadow: 0 8px 20px rgba(110, 26, 55, 0.35);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  body.open .music-btn { display: flex; }
+  .music-btn svg {
+    width: 24px; height: 24px; fill: #fff; stroke: none; overflow: visible;
+  }
+  .music-btn .icon-off { display: none; }
+  .music-btn .icon-off line {
+    stroke: #fff; stroke-width: 2.2; stroke-linecap: round;
+  }
+  .music-btn.muted .icon-on { display: none; }
+  .music-btn.muted .icon-off { display: block; }
+  .music-btn:active { transform: scale(0.94); }
 
   /* Scroll reveal */
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -327,13 +369,20 @@
     position: absolute; inset: 0; border-radius: 50%;
     border: 5px solid var(--gold);
     background: radial-gradient(circle at 35% 30%, #fffdf7, #f3e4c9 75%);
-    box-shadow: 0 14px 30px rgba(110, 26, 55, 0.35);
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.9s ease 0.25s;
   }
   .half .mono { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   .logo { width: 112px; height: 112px; object-fit: contain; display: block; }
   .half.l { clip-path: polygon(0% 0%, 50% 0%, 47% 15%, 53% 30%, 49% 45%, 55% 60%, 48% 75%, 52% 88%, 50% 100%, 0% 100%); }
   .half.r { clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%, 52% 88%, 48% 75%, 55% 60%, 49% 45%, 53% 30%, 47% 15%); }
+
+  .seal-shadow {
+    position: absolute; inset: 0; border-radius: 50%; z-index: 0;
+    background: rgba(110, 26, 55, 0.4); filter: blur(14px);
+    transform: translateY(14px) scale(0.96);
+    transition: opacity 0.6s ease;
+  }
+  .opener.opening .seal-shadow { opacity: 0; }
 
   .crack-light {
     position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px 0 0 -85px;
@@ -396,8 +445,8 @@
   }
   .bl { width: 26px; height: 26px; }
   .cluster { width: 210px; height: 190px; }
-  .cluster.tl { top: -20px; left: -40px; }
-  .cluster.tr { top: -20px; right: -40px; transform: scaleX(-1); }
+  .cluster.tl { top: 50%; left: -70px; margin-top: -100px; }
+  .cluster.tr { top: 50%; right: -70px; margin-top: -100px; transform: scaleX(-1); }
   @keyframes goldGlow {
     0%, 100% { filter: none; }
     8%, 20%  { filter: drop-shadow(0 0 4px #ffd76a) drop-shadow(0 0 10px rgba(255, 200, 90, 0.8)) brightness(1.12) sepia(0.35) saturate(1.3); }
@@ -509,9 +558,8 @@
       </svg>
       <div class="scatter"></div>
     </div>
-    <svg class="env-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 30 L50 44 L100 30"/>
-      <path d="M0 90 L50 56 L100 90"/>
+    <svg class="env-lines" id="envLines" aria-hidden="true">
+      <path/><path/><path/><path/>
     </svg>
     <div class="rays"></div>
     <div class="light"></div>
@@ -519,6 +567,7 @@
     <div class="wash"></div>
     <div class="opener-content">
       <div class="seal" id="seal" role="button" aria-label="Open invitation">
+        <span class="seal-shadow"></span>
         <span class="crack-light"></span>
         <span class="half l"><span class="mono"><img class="logo" src="assets/logo.png" alt="" /></span></span>
         <span class="half r"><span class="mono"><img class="logo" src="assets/logo.png" alt="" /></span></span>
@@ -548,19 +597,18 @@
       <p class="fam-sub">welcomes you</p>
 
       <h1 class="name">Jaya</h1>
-      <p class="of">daughter of</p>
-      <p class="par">Shri Rajesh Jethliya &amp; Smt. Sarita Jethliya</p>
+      <p class="par">D/O Mrs. Sarita &amp; Mr. Rajesh Jethliya</p>
+      <p class="par">GD/O Lt. Geeta Devi &amp; Lt. Satya Narayan Jethliya</p>
 
       <p class="amp">&amp;</p>
 
       <h2 class="name">Manish</h2>
-      <p class="of">son of</p>
-      <p class="par">Shri Tarachand Ji Soni &amp; Smt. Lalita Ji Soni</p>
+      <p class="par">S/O Mrs. Lalita &amp; Mr. Tarachandra Ji Soni</p>
+      <p class="par">GS/O Mrs. Gomti Devi &amp; Mr. Jasraj Ji Soni</p>
 
       <div class="divider"></div>
       <p class="invite-line">invite you to two days of love, laughter and tradition as they begin their new journey together.</p>
-      <p class="venue-line">Radha Krishna Resort, Ichalkaranji</p>
-      <span class="scroll-pill">Scroll to see more &#8964;</span>
+      <!-- <span class="scroll-pill">Scroll to see more &#8964;</span> -->
     </section>
 
     <!-- Save the date -->
@@ -573,7 +621,6 @@
           <p class="dc-day">Monday &middot; Tuesday</p>
           <p class="dc-big">15&ndash;16</p>
           <p class="dc-month">February &middot; 2027</p>
-          <p class="dc-place">Radha Krishna Resort, Ichalkaranji</p>
         </div>
         <canvas id="scratchCanvas" aria-label="Scratch to reveal the date"></canvas>
       </div>
@@ -603,9 +650,6 @@
         <h3 class="ev-name">Vinayak &amp; Haldi</h3>
         <p class="ev-hi">विनायक व हल्दी</p>
         <p class="ev-date">Monday &middot; 15 February 2027</p>
-        <p class="ev-venue">Radha Krishna Resort</p>
-        <p class="ev-loc">Ichalkaranji</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener">Directions</a>
       </article>
 
       <article class="event">
@@ -613,9 +657,6 @@
         <h3 class="ev-name">Mamera ri Mithas</h3>
         <p class="ev-hi">ममेरा री मिठास</p>
         <p class="ev-date">Monday &middot; 15 February 2027</p>
-        <p class="ev-venue">Radha Krishna Resort</p>
-        <p class="ev-loc">Ichalkaranji</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener">Directions</a>
       </article>
 
       <article class="event">
@@ -623,9 +664,6 @@
         <h3 class="ev-name">Sangeet</h3>
         <p class="ev-hi">संगीत</p>
         <p class="ev-date">Monday &middot; 15 February 2027</p>
-        <p class="ev-venue">Radha Krishna Resort</p>
-        <p class="ev-loc">Ichalkaranji</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener">Directions</a>
       </article>
 
       <article class="event">
@@ -633,9 +671,6 @@
         <h3 class="ev-name">Wedding</h3>
         <p class="ev-hi">विवाह</p>
         <p class="ev-date">Tuesday &middot; 16 February 2027</p>
-        <p class="ev-venue">Radha Krishna Resort</p>
-        <p class="ev-loc">Ichalkaranji</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener">Directions</a>
       </article>
 
       <article class="event">
@@ -643,10 +678,25 @@
         <h3 class="ev-name">Reception</h3>
         <p class="ev-hi">स्वागत समारोह</p>
         <p class="ev-date">Tuesday &middot; 16 February 2027</p>
-        <p class="ev-venue">Radha Krishna Resort</p>
-        <p class="ev-loc">Ichalkaranji</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener">Directions</a>
       </article>
+    </section>
+
+    <!-- Location -->
+    <section class="loc-card reveal">
+      <p class="label">Location</p>
+      <div class="loc-row">
+        <a class="qr-link" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener" aria-label="Open location in Google Maps">
+          <img class="qr" src="data:image/png;base64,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" alt="QR code for the venue location" />
+        </a>
+        <div class="loc-text">
+          <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div>
+            <h3>Radha Krishna Resort</h3>
+            <p>Ichalkaranji, Maharashtra, India</p>
+          </div>
+        </div>
+      </div>
+      <a class="btn loc-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radha+Krishna+Resort+Ichalkaranji" target="_blank" rel="noopener">Open in Google Maps</a>
     </section>
 
     <!-- Closing -->
@@ -657,6 +707,15 @@
     </footer>
 
   </main>
+
+<!-- Background music (starts at 22 seconds, loops) -->
+<audio id="bgm" loop preload="auto" src="assets/song.mp3"></audio>
+
+<!-- Floating mute / unmute button -->
+<button class="music-btn" id="musicBtn" type="button" aria-label="Mute music">
+  <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+  <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
 
 <script>
   // Loader: count 0 to 100
@@ -714,9 +773,27 @@
     }
   }
 
+  // Background music: unmuted by default, 60% volume
+  const bgm = document.getElementById("bgm");
+  const musicBtn = document.getElementById("musicBtn");
+  bgm.volume = 0.6;
+  bgm.muted = false;
+
+  function setMuted(m) {
+    bgm.muted = m;
+    musicBtn.classList.toggle("muted", m);
+    musicBtn.setAttribute("aria-label", m ? "Unmute music" : "Mute music");
+  }
+
+  musicBtn.addEventListener("click", () => {
+    if (bgm.paused) bgm.play().catch(() => {});
+    setMuted(!bgm.muted);
+  });
+
   function openInvite() {
     if (opening) return;
     opening = true;
+    bgm.play().catch(() => {});
     opener.classList.add("cracking");
     spawnSparks();
     setTimeout(() => opener.classList.add("opening"), 450);
@@ -731,6 +808,27 @@
     }, 2900);
   }
   opener.addEventListener("click", openInvite);
+
+  // Gold lines from all four corners to the centre of the seal
+  function drawEnvLines() {
+    const svg = document.getElementById("envLines");
+    const seal = document.getElementById("seal");
+    const box = opener.getBoundingClientRect();
+    const r = seal.getBoundingClientRect();
+    const W = box.width, H = box.height;
+    const cx = r.left + r.width / 2 - box.left;
+    const cy = r.top + r.height / 2 - box.top;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    const corners = [[0, 0], [W, 0], [0, H], [W, H]];
+    svg.querySelectorAll("path").forEach((path, i) => {
+      const [x, y] = corners[i];
+      path.setAttribute("d", "M" + x + " " + y + " L" + cx + " " + cy);
+    });
+  }
+  drawEnvLines();
+  window.addEventListener("resize", drawEnvLines);
+  window.addEventListener("load", drawEnvLines);
+  setTimeout(drawEnvLines, 300);
 
   // Scratch-to-reveal save the date
   const sdWrap = document.getElementById("sdWrap");
