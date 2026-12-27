@@ -286,6 +286,16 @@
   .music-btn.muted .icon-off { display: block; }
   .music-btn:active { transform: scale(0.94); }
 
+  /* Day headings in the celebrations */
+  .day-head {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-top: 28px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--rose); font-weight: 500;
+  }
+  .day-head::before, .day-head::after {
+    content: ""; flex: 1; max-width: 70px; height: 1px; background: var(--gold);
+  }
+
   /* Celebration posters */
   .event.poster { background: none; border: none; box-shadow: none; padding: 0; margin-top: 18px; }
   .event.poster img {
@@ -611,7 +621,7 @@
 
       <p class="amp">&amp;</p>
 
-      <h2 class="name">Manish</h2>
+      <h2 class="name">Manish Ji</h2>
       <p class="par">S/O Mrs. Lalita &amp; Mr. Tarachandra Ji Soni</p>
       <p class="par">GS/O Mrs. Gomti Devi &amp; Mr. Jasraj Ji Soni</p>
 
@@ -653,16 +663,10 @@
     <section class="reveal">
       <p class="label" style="text-align:center">Save the dates</p>
       <h2 class="ce-title">THE CELEBRATIONS</h2>
+      <p class="day-head">Monday &middot; 15 February 2027</p>
 
-      <article class="event poster"><img src="assets/01_vinayak_haldi.jpg" alt="Vinayak and Haldi" loading="lazy" /></article>
-
-      <article class="event poster"><img src="assets/02_mamera_ri_mithas.jpg" alt="Mamera ri Mithas" loading="lazy" /></article>
-
-      <article class="event poster"><img src="assets/03_sangeet.jpg" alt="Sangeet" loading="lazy" /></article>
-
-      <article class="event poster"><img src="assets/04_wedding.jpg" alt="Wedding" loading="lazy" /></article>
-
-      <article class="event poster"><img src="assets/05_reception.jpg" alt="Reception" loading="lazy" /></article>
+      <article class="event poster"><img src="assets/01_ganesh_sthapana.jpg" alt="Ganesh Sthapana" loading="lazy" /></article><article class="event poster"><img src="assets/02_mamera_ri_mithas.jpg" alt="Mamera ri Mithas" loading="lazy" /></article><article class="event poster"><img src="assets/03_engagement.jpg" alt="Engagement" loading="lazy" /></article><article class="event poster"><img src="assets/04_sangeet.jpg" alt="Sangeet" loading="lazy" /></article><p class="day-head">Tuesday &middot; 16 February 2027</p>
+      <article class="event poster"><img src="assets/05_baraat_swagat_toran.jpg" alt="Baraat Swagat and Toran" loading="lazy" /></article><article class="event poster"><img src="assets/06_shubh_lagan.jpg" alt="Shubh Lagan" loading="lazy" /></article><article class="event poster"><img src="assets/07_reception.jpg" alt="Reception" loading="lazy" /></article>
     </section>
 
     <!-- Location -->
