@@ -88,7 +88,7 @@
   .invite {
     display: none;
     width: 100%; max-width: 430px; margin: 0 auto;
-    padding: 24px 18px 40px;
+    padding: 24px 18px 90px;
     flex-direction: column; gap: 44px;
     background: linear-gradient(180deg, #fbe3e8 0%, #fdf1ec 60%, #fbe6e3 100%);
     min-height: 100vh;
@@ -303,6 +303,16 @@
     border: 2px solid var(--gold);
     box-shadow: 0 14px 30px rgba(110, 26, 55, 0.28), 0 3px 8px rgba(110, 26, 55, 0.18);
   }
+
+  /* Footer text */
+  .closing { padding: 10px 6px 0; text-align: center; }
+  .f-hi { font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; color: var(--rose); font-weight: 600; }
+  .f-text { margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ink); }
+  .f-family { margin-top: 6px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 600; color: var(--rose); }
+  .f-rsvp { margin-top: 2px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .f-num { white-space: nowrap; letter-spacing: 0.5px; }
+  .f-sponsors { margin-top: 0; }
+  .f-divider { width: 60px; height: 1px; background: var(--gold); margin: 18px auto; }
 
   /* Scroll reveal */
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -689,9 +699,18 @@
 
     <!-- Closing -->
     <footer class="closing reveal">
-      <p class="line">We can't wait to celebrate with you.</p>
-      <p class="sign">Jaya &amp; Manish</p>
-      <p class="tag">With love &amp; blessings from both families</p>
+      <p class="f-hi">बारात</p>
+      <p class="f-text">श्रीमान साहजी श्री जसराज जी ताराचंद्र जी सोनी<br>इचलकरंजी के यहा से ताजा तोरण राधाकृष्णा रिसोर्ट आएगी</p>
+
+      <div class="f-divider"></div>
+
+      <p class="f-family">Jethliya Family</p>
+      <p class="f-rsvp">Rsvp</p>
+      <p class="f-text">Vishnu Jethliya <span class="f-num">9827049600</span><br>Rajesh Jethliya <span class="f-num">9425085591</span></p>
+
+      <div class="f-divider"></div>
+
+      <p class="f-text f-sponsors">The Nimar Machinery Stores<br>The Rajasthan Tractor Parts<br>The Rajasthan Marble Granite Center<br>Khandwa</p>
     </footer>
 
   </main>
